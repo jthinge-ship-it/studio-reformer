@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Reformer — Amazon Alexa Skill for Home Reformer Pilates</title>
+  <meta name="description" content="Explore all 17 screens of Studio Reformer for Amazon Echo Show. Hands-free Reformer Pilates at home with spring setup diagrams, safety checks, and voice-guided breath cues." />
+  <meta name="keywords" content="Studio Reformer, Reformer Pilates, Pilates at home, Alexa skill, Echo Show Pilates, home reformer spring setup, hands-free Pilates" />
+
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <meta property="og:title" content="Studio Reformer — Amazon Alexa Skill for Home Reformer Pilates" />
+  <meta property="og:description" content="Swipe through all 17 screens from finding Studio Reformer in the Alexa app to running a hands-free Echo Show session." />
+  <meta property="og:image" content="images/logo.png" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #111418;
+      --card: #1b2028;
+      --border: #2c3440;
+      --text: #f3f5f8;
+      --muted: #9aa5b4;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 12px 40px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 18px; }
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .site-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+    h1 { font-size: 1.55rem; letter-spacing: -0.02em; margin: 0; }
+    .subtitle { color: var(--muted); font-size: 0.94rem; margin: 0 auto 14px; }
+
+    .enable-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+    .enable-box strong { color: var(--accent); display: block; margin-bottom: 2px; font-size: 0.98rem; }
+
+    .store-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-store {
+      flex: 1 1 200px;
+      max-width: 280px;
+      background: var(--accent);
+      color: #081018;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .btn-store.secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .viewer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .screen-frame {
+      background: #000;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .screen-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: #151920;
+      border-bottom: 1px solid var(--border);
+    }
+    button.nav-btn {
+      background: #252c37;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 104px;
+    }
+    button.nav-btn.primary {
+      background: var(--accent);
+      color: #081018;
+      border-color: var(--accent);
+    }
+    button.nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .counter { font-weight: 600; font-size: 0.9rem; color: var(--muted); text-align: center; }
+
+    .caption-box { padding: 16px 18px 20px; }
+    .voice-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step-title { font-size: 1.15rem; margin-bottom: 6px; }
+    .step-note { color: #cbd5e1; font-size: 0.95rem; }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .jump-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .jump-dot.active {
+      background: var(--accent);
+      color: #081018;
+      border-color: var(--accent);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-row">
+        <img class="site-logo" src="images/logo.png" alt="Studio Reformer logo" />
+        <h1>Studio Reformer</h1>
+        <img class="site-logo" src="images/logo.png" alt="" aria-hidden="true" />
+      </div>
+      <p class="subtitle">Hands-free Reformer Pilates spring setup &amp; voice cues for Amazon Echo Show.</p>
+
+      <div class="enable-box">
+        <strong>Just say: &ldquo;Alexa, enable Studio Reformer&rdquo;</strong>
+        Then say <em>&ldquo;Alexa, open Studio Reformer&rdquo;</em> — or open the <strong>Alexa app &rarr; More &rarr; Alexa+ Store &rarr; Search &ldquo;Studio Reformer&rdquo;</strong>.
+      </div>
+
+      <div class="store-links">
+        <a class="btn-store" href="https://amazon.co.uk" target="_blank" rel="noopener">Open in Alexa (UK)</a>
+        <a class="btn-store secondary" href="https://amazon.com" target="_blank" rel="noopener">Open in Alexa (US)</a>
+      </div>
+    </header>
+
+    <main class="viewer">
+      <div class="screen-frame" id="swipeZone">
+        <img id="stepImg" src="images/step-01.png" alt="Studio Reformer screen" />
+      </div>
+
+      <div class="controls">
+        <button class="nav-btn" id="prevBtn" onclick="go(-1)">← Prev</button>
+        <span class="counter" id="stepCounter">01 / 17</span>
+        <button class="nav-btn primary" id="nextBtn" onclick="go(1)">Next →</button>
+      </div>
+
+      <div class="caption-box">
+        <div class="voice-pill" id="voicePrompt">Alexa App — Step 1</div>
+        <h2 class="step-title" id="stepTitle">1. Tap "More" in the Alexa App</h2>
+        <p class="step-note" id="stepNote">Open the Amazon Alexa app on your phone and tap the More menu icon.</p>
+      </div>
+    </main>
+
+    <div class="jump-bar" id="jumpBar"></div>
+
+    <footer>
+      Swipe left or right on the screen image—or tap Next—to flip through every step.
+    </footer>
+  </div>
+
+  <script>
+    const STEPS = [
+
+      { img: "images/step-02.png", say: "Alexa App — Step 2", title: '2. Open "Alexa+ Store"', note: "Select Alexa+ Store from the menu to open the skill directory." },
+      { img: "images/step-03.png", say: "Alexa App — Step 3", title: '3. Search "Studio reformer"', note: "Type Studio reformer into the search bar and tap it under Original Skills to enable." },
+      { img: "images/step-04.png", say: 'You say: "Confirm"', title: "4. Safety Screening & Consent", note: 'New users see The Studio Box welcome and safety notice first—simply say "Confirm" by voice to begin.' },
+      { img: "images/step-05.png", say: 'Name, Coach & "Yes" or "No"', title: "5. Profile Link & Class History", note: 'Speak your name, your coach\'s name, and metabolic profile for spring and calorie calibration, then say "Yes" or "No" to whether you have taken Reformer classes before.' },
+      { img: "images/step-06.png", say: 'You say: "Neutral" (or any option shown)', title: "6. Postural Orientation Matrix", note: "If you have taken classes before, confirm how you typically set your pelvic alignment—100% voice-controlled, just say any of the 12 options shown on screen." },
+      { img: "images/step-07.png", say: 'You say: "Level one" (to five) or "Yes"', title: "7. Progression Link & Class Level", note: "Confirm your current class level (Level One to Five) and logged weeks of practice by voice." },
+      { img: "images/step-08.png", say: "Speak your Reformer frame type", title: "8. Reformer Frame Classification", note: "Choose from six frame types—from Budget Hardware Build (cords) up to Pro / Commercial, Tower, or Classic Studio frames." },
+      { img: "images/step-09.png", say: 'Say cord colour (or "None")', title: "9. Elastic Cord Calibration (Budget Cords)", note: "For cord-based home Reformers, tell Alexa the colour of each plugged cord from left to right so resistance cues match your exact rack." },
+      { img: "images/step-10.png", say: 'Say spring colour (or "None")', title: "10. Spring & Cord Calibration (Pro Springs)", note: "For spring-based Reformers, map your physical spring colours across Slots 1 to 5 (Red, Blue, Yellow, Green, White, Black, Grey, Steel)." },
+      { img: "images/step-11.png", say: 'You say: "Start"', title: "11. Studio Cockpit Setup Summary", note: 'Reviews your Pilot Profile alongside your Hardware Runway (frame type, loaded springs/cords, and system-green resistance check)—just say "Start" to begin the session.' },
+      { img: "images/step-12.png", say: 'You say: "Next" or "Yes"', title: "12. Reformer Station Prep Deck", note: "Shows the upcoming move, target body position, overhead carriage rig diagram (such as Short Box placement), footbar/headrest hardware, and exact lit springs/cords before you get on." },
+      { img: "images/step-13.png", say: 'You say: "Next" (or "Alexa, start again")', title: "13. Active Movement Rig Diagram", note: "Displays the movement name, rep count, stance cues, and a crisp wireframe X-ray rig diagram with a close-up foot-placement inset." },
+      { img: "images/step-14.png", say: 'You say: "Next" or "Stop"', title: "14. Session Complete — Today's Recap", note: 'Summarises every movement and rep count across all five blocks (Legs, Arms, Core, Back, and Stretch)—say "Next" to start again or "Stop" to exit.' },
+      { img: "images/step-15.png", say: 'Say "1" to "8", "Everything", or "None"', title: "15. Profile Quick-Edit Menu (Returning Users)", note: "On a return launch, jump straight to editing any single setting by number—Name, Coach, Level, Springs, Props, Room Landmarks, Workout Time, or Tempo Cadence—without redoing full setup." },
+      { img: "images/step-16.png", say: 'Say prop names, "Reset", or "Done"', title: "16. Studio Toy Box — Prop Selection", note: "Tick off the extra props you own at home (Pilates Box, Magic Circle, Jumpboard, Stability Ball, Foam Roller, Theraband, Hand Weights, Spine Corrector, or Gym Ball) so routines include only kit you actually have." },
+      { img: "images/step-17.png", say: 'Say object name (or "Skip")', title: "17. Studio Room Landmarks (Optional)", note: 'Looking from your footbar, name an object on your left (e.g., Fireplace) and right (e.g., Window)—Alexa uses those landmarks during cues so you never mix up left and right mid-move, or say "Skip".' }
+    ];
+
+    let current = 0;
+    const jumpBar = document.getElementById("jumpBar");
+
+    STEPS.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "jump-dot";
+      btn.textContent = idx + 1;
+      btn.onclick = () => show(idx);
+      jumpBar.appendChild(btn);
+      const pre = new Image();
+      pre.src = STEPS[idx].img;
+    });
+
+    function show(index) {
+      current = Math.max(0, Math.min(STEPS.length - 1, index));
+      const s = STEPS[current];
+      document.getElementById("stepImg").src = s.img;
+      document.getElementById("stepImg").alt = s.title;
+      document.getElementById("voicePrompt").textContent = s.say;
+      document.getElementById("stepTitle").textContent = s.title;
+      document.getElementById("stepNote").textContent = s.note;
+      document.getElementById("stepCounter").textContent =
+        String(current + 1).padStart(2, "0") + " / " + String(STEPS.length).padStart(2, "0");
+      document.getElementById("prevBtn").disabled = current === 0;
+      document.getElementById("nextBtn").disabled = current === STEPS.length - 1;
+
+      document.querySelectorAll(".jump-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === current);
+      });
+    }
+
+    function go(delta) { show(current + delta); }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    });
+
+    let touchStartX = 0;
+    const swipeZone = document.getElementById("swipeZone");
+    swipeZone.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    swipeZone.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    show(0);
+  </script>
+</body>
+</html>
